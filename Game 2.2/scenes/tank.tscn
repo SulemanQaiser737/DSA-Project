@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://btpur0ff7fbit"]
+
+[ext_resource type="Script" uid="uid://dxwfdgk23txhn" path="res://scripts/tank.gd" id="1_tank"]
+[ext_resource type="Texture2D" uid="uid://dgpmlu5t1yby2" path="res://Sprites/tank_spritesheet.png" id="2_c4xvs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tank"]
+size = Vector2(136, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01nm4"]
+atlas = ExtResource("2_c4xvs")
+region = Rect2(0, 0, 74, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4vtj"]
+atlas = ExtResource("2_c4xvs")
+region = Rect2(0, 0, 74, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lj6hj"]
+atlas = ExtResource("2_c4xvs")
+region = Rect2(74, 0, 74, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ixom"]
+atlas = ExtResource("2_c4xvs")
+region = Rect2(148, 0, 74, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dv58"]
+atlas = ExtResource("2_c4xvs")
+region = Rect2(222, 0, 74, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01nm4")
+}],
+"loop": 1,
+"name": &"tank_idle_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4vtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lj6hj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ixom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dv58")
+}],
+"loop": 1,
+"name": &"tank_moving",
+"speed": 5.0
+}]
+
+[node name="Tank" type="CharacterBody2D" unique_id=1625740677]
+collision_layer = 2
+script = ExtResource("1_tank")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1817044034]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_tank")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=796892789]
+position = Vector2(0, -42)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+animation = &"tank_idle_animation"

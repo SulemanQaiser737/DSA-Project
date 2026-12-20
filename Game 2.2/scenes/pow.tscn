@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/pow.gd" id="1_pow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pow"]
+radius = 48.0
+
+[node name="POW" type="Area2D"]
+script = ExtResource("1_pow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("CircleShape2D_pow")

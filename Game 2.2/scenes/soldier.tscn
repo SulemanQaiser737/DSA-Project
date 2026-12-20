@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://bb0wh1dnh142m"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemy_base.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bgq5s2ayghfb4" path="res://scripts/soldier.gd" id="2_soldier"]
+[ext_resource type="Texture2D" uid="uid://cyh37vm8nofsi" path="res://Sprites/Enemy.png" id="3_2oslh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2oslh"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(106, 240, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x21nm"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(159, 240, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpa1h"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(0, 280, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajv6t"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(53, 280, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50ktg"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(106, 320, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qfth"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(159, 40, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jak6"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(0, 80, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv0so"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(53, 80, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se1ou"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(106, 80, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iflmy"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(159, 80, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4e0u"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(0, 120, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wy8un"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(53, 120, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf1do"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(106, 120, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf5wr"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(159, 120, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvogt"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(0, 160, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mis5n"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(53, 160, 53, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guqno"]
+atlas = ExtResource("3_2oslh")
+region = Rect2(106, 160, 53, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_46q4a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2oslh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x21nm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpa1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajv6t")
+}],
+"loop": 1,
+"name": &"damage taken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50ktg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qfth")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jak6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv0so")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se1ou")
+}],
+"loop": 1,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iflmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4e0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wy8un")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qf1do")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yf5wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvogt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mis5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guqno")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Soldier" unique_id=1323047471 instance=ExtResource("1_base")]
+script = ExtResource("2_soldier")
+patrol_speed = 72.0
+sight_range = 560.0
+fire_interval = 1.25
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=271444878]
+position = Vector2(13.000001, -18.999996)
+scale = Vector2(1.2169812, 1.25)
+sprite_frames = SubResource("SpriteFrames_46q4a")
+animation = &"walk"
