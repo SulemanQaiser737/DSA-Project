@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bsntj6tcabnwu"]
+
+[ext_resource type="Script" uid="uid://b4nmyg140fpe1" path="res://scripts/pow.gd" id="1_pow"]
+[ext_resource type="Texture2D" uid="uid://dtjlm8wm6t22e" path="res://Sprites/POW.png" id="2_kvvpq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pow"]
+radius = 48.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcfto"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kvvpq")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="POW" type="Area2D" unique_id=939688230]
+script = ExtResource("1_pow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=918909045]
+position = Vector2(0, -28)
+shape = SubResource("CircleShape2D_pow")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1943972229]
+texture_filter = 1
+position = Vector2(98, -33)
+scale = Vector2(1, 1.115)
+sprite_frames = SubResource("SpriteFrames_vcfto")
+animation = &"idle"
+
+[node name="InteractPrompt" type="Label" parent="." unique_id=472180563]
+visible = false
+offset_left = -16.0
+offset_top = -88.0
+offset_right = 16.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(0.913725, 0.835294, 0.478431, 1)
+theme_override_font_sizes/font_size = 18
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
