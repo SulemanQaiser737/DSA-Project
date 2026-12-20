@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://7e4bfe4rqanx"]
+
+[ext_resource type="Script" uid="uid://dqrqygpeilanv" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bbguilkgjmgew" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://bn1j3kcsg5tvc" path="res://scripts/world_draw.gd" id="3_world"]
+[ext_resource type="Script" uid="uid://d2nu6kuqs4ifr" path="res://scripts/level_builder.gd" id="4_tiles"]
+[ext_resource type="Script" uid="uid://7a5554ljmhl8" path="res://scripts/level_collision.gd" id="5_collision"]
+
+[node name="Main" type="Node2D" unique_id=775445860]
+script = ExtResource("1_main")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=711155136]
+
+[node name="SkylineLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1813943884]
+motion_scale = Vector2(0.22, 1)
+
+[node name="WorldArt" type="Node2D" parent="ParallaxBackground/SkylineLayer" unique_id=1580922219]
+script = ExtResource("3_world")
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=394149516]
+script = ExtResource("4_tiles")
+
+[node name="LevelCollision" type="Node2D" parent="." unique_id=59382298]
+script = ExtResource("5_collision")
+
+[node name="Player" parent="." unique_id=954414817 instance=ExtResource("2_player")]
+position = Vector2(640, 608)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1868990710]
+position = Vector2(640, 360)
+limit_left = 0
+limit_top = 0
+limit_right = 5248
+limit_bottom = 720
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=765844490]
+
+[node name="Status" type="Label" parent="HUD" unique_id=1478282809]
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 520.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0.91, 0.62, 1)
+theme_override_font_sizes/font_size = 20
+text = "STATE: IDLE"
+
+[node name="Vitals" type="Label" parent="HUD" unique_id=300039686]
+offset_left = 790.0
+offset_top = 22.0
+offset_right = 1254.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.84, 0.95, 0.8, 1)
+theme_override_font_sizes/font_size = 22
+text = "HEALTH 3/3   LIVES 3   CHECKPOINT START"
+horizontal_alignment = 2
+
+[node name="Inventory" type="Label" parent="HUD" unique_id=681987787]
+offset_left = 26.0
+offset_top = 62.0
+offset_right = 1254.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(1, 0.91, 0.62, 1)
+theme_override_font_sizes/font_size = 18
+text = "*1 PISTOL ∞*  |  2 LOCKED  |  3 LOCKED  |  4 LOCKED  |  5 LOCKED  G 3  SCORE 0"
+
+[node name="BossHUD" type="Control" parent="HUD" unique_id=2129590634]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 96.0
+offset_right = 920.0
+offset_bottom = 156.0
+
+[node name="BossName" type="Label" parent="HUD/BossHUD" unique_id=677457765]
+layout_mode = 0
+offset_right = 440.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 0.88, 0.63, 1)
+theme_override_font_sizes/font_size = 20
+text = "IRON COLOSSUS"
+
+[node name="BossPhase" type="Label" parent="HUD/BossHUD" unique_id=34055983]
+layout_mode = 0
+offset_left = 448.0
+offset_right = 560.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.86, 0.9, 0.92, 1)
+theme_override_font_sizes/font_size = 18
+text = "PHASE 1"
+horizontal_alignment = 2
+
+[node name="BossHealth" type="ProgressBar" parent="HUD/BossHUD" unique_id=285144633]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 560.0
+offset_bottom = 54.0
+max_value = 90.0
+value = 90.0
+show_percentage = false
+
+[node name="Controls" type="Label" parent="HUD" unique_id=1790039494]
+offset_left = 26.0
+offset_top = 672.0
+offset_right = 1255.0
+offset_bottom = 704.0
+theme_override_colors/font_color = Color(0.82, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "A/D Move   SPACE Jump   W Aim   S Crouch   J Shoot   G Grenade   F Knife   E Interact   1-5 Weapon Slots   LB/RB Cycle   K Tank Cannon   ESC Pause"

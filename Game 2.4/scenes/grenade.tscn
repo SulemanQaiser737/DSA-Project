@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/grenade.gd" id="1_grenade"]
+[ext_resource type="Texture2D" uid="uid://bttuseciljqr4" path="res://Sprites/grenades_by_mtk(1).png" id="2_grenade_texture"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grenade_idle"]
+atlas = ExtResource("2_grenade_texture")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grenade"]
+radius = 8.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grenade"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grenade_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Grenade" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_grenade")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_grenade")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_grenade")
